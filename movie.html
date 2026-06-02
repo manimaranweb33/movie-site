@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Movie Details</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+<h1 class="logo">TEAM ERROR LINKZ</h1>
+<a href="index.html" class="back">⬅ Back</a>
+</header>
+
+<section class="movie-details">
+<div class="poster big"></div>
+<div class="info">
+<h2 id="title"></h2>
+<p id="desc"></p>
+</div>
+</section>
+
+<script>
+const data={
+leo:{title:"Leo (2023)",desc:"A quiet cafe owner hides a violent past."},
+jailer:{title:"Jailer (2023)",desc:"A retired jailer hunts criminals."},
+vikram:{title:"Vikram (2022)",desc:"A covert operation against drugs."},
+master:{title:"Master (2021)",desc:"A professor faces a gangster."}
+};
+const p=new URLSearchParams(location.search);
+const k=p.get("movie");
+if(data[k]){
+document.getElementById("title").innerText=data[k].title;
+document.getElementById("desc").innerText=data[k].desc;
+}
+</script>
+</body>
+</html>
